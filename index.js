@@ -12,6 +12,13 @@ app.post('/libros', async (req, res) => {
     try {
         let { titulo, autor, isbn, categoria } = req.body;
 
+        //validacion
+        if (!titulo || titulo.trim().length === 0) {
+            return res.status(400).json({ 
+                mensaje: "El título es obligatorio para registrar un libro." 
+            });
+        }
+
         // LIMPIEZA: Si el isbn viene vacío o solo con espacios, convertirlo a null
         // Esto evita el error de duplicados por campos vacíos
         const isbnFinal = (isbn && isbn.trim() !== "") ? isbn : null;
